@@ -112,7 +112,7 @@
 
     .ad-banner {
       display: flex; justify-content: center; align-items: center;
-      padding: 10px; background: #fafafa; border: 1px solid #eee; border-radius: 10px; margin-bottom: 16px;
+      padding: 8px; background: #fafafa; border: 1px solid #eee; border-radius: 10px; margin-bottom: 16px;
       overflow: hidden;
     }
 
@@ -243,36 +243,44 @@
           <div class="desc-body" id="currentDesc">Video description load ho raha hai...</div>
         </div>
 
-        <!-- Ad Slot 1: Mobile/Responsive Banner (320x50) -->
+        <!-- Ad 1: Banner 320x50 (Isolated iframe to prevent conflict) -->
         <div class="ad-banner">
-          <script>
-            atOptions = {
-              'key' : '5ca8d32f6bbe8fa09a91b18129d4d165',
-              'format' : 'iframe',
-              'height' : 50,
-              'width' : 320,
-              'params' : {}
-            };
-          </script>
-          <script data-cfasync="false" src="https://bicea.org/22/5ca8d32f6bbe8fa09a91b18129d4d165"></script>
+          <iframe width="320" height="50" frameborder="0" scrolling="no" srcdoc="
+            <body style='margin:0;padding:0;overflow:hidden;background:transparent;'>
+              <script>
+                atOptions = {
+                  'key' : '5ca8d32f6bbe8fa09a91b18129d4d165',
+                  'format' : 'iframe',
+                  'height' : 50,
+                  'width' : 320,
+                  'params' : {}
+                };
+              </script>
+              <script data-cfasync='false' src='https://bicea.org/22/5ca8d32f6bbe8fa09a91b18129d4d165'></script>
+            </body>
+          "></iframe>
         </div>
       </div>
     </div>
 
-    <!-- Right Column: Up Next Video List + High-CPM Ads -->
+    <!-- Right Column: Up Next Video List + Ads -->
     <div class="secondary-col">
-      <!-- Ad Slot 2: 300x250 Rectangle Banner -->
+      <!-- Ad 2: Banner 300x250 (Isolated iframe to prevent conflict) -->
       <div class="ad-banner">
-        <script>
-          atOptions = {
-            'key' : '914dc5b09982eef2575580ce5fab936d',
-            'format' : 'iframe',
-            'height' : 250,
-            'width' : 300,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bicea.org/22/914dc5b09982eef2575580ce5fab936d"></script>
+        <iframe width="300" height="250" frameborder="0" scrolling="no" srcdoc="
+          <body style='margin:0;padding:0;overflow:hidden;background:transparent;'>
+            <script>
+              atOptions = {
+                'key' : '914dc5b09982eef2575580ce5fab936d',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync='false' src='https://bicea.org/22/914dc5b09982eef2575580ce5fab936d'></script>
+          </body>
+        "></iframe>
       </div>
 
       <div class="chip-bar">
@@ -283,8 +291,8 @@
       
       <div class="sidebar-list" id="videoList"></div>
 
-      <!-- Ad Slot 3: Native Banner -->
-      <div class="ad-banner">
+      <!-- Ad 3: Native Banner -->
+      <div class="ad-banner" style="display:block;">
         <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/340f6d3154aecea41a5ee579428e3ab0"></script>
         <div id="container-340f6d3154aecea41a5ee579428e3ab0"></div>
       </div>
@@ -316,7 +324,7 @@
     </div>
   </div>
 
-  <!-- Sponsor Ad Break Modal (Uses Direct Link) -->
+  <!-- Sponsor Ad Break Modal (Ad 4: Smart Link / Direct Link) -->
   <div class="modal" id="adModal">
     <div class="modal-box" style="text-align:center;">
       <h3 style="margin-bottom:8px;">🎁 Sponsor Bonus Break</h3>
@@ -328,13 +336,9 @@
     </div>
   </div>
 
-  <!-- Ad Slot 5: Social Bar -->
-  <script data-cfasync="false" src="https://bicea.org/14/f6eee7b0315bb326a8794bf74b99cc11"></script>
-  
   <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxmlwD9g_G_MeeWQoKfkcOdNkWYyspeEDOBfgWWlXzrEvKL7V6FXMFKQ7_XnV8DpK38/exec";
-    // Ad Slot 4: Direct Link
     const DIRECT_AD_URL = "https://arwf.org/4/6f9b482c402b2de16b1b1623681631bd";
     const DAILY_MAX = 10000;
 
